@@ -1,0 +1,44 @@
+name: Update visitor totals
+on:
+  schedule:
+    - cron: '27 0,6,12,18 * * *'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/visitor-stats.yml'
+      - '.github/scripts/visitor_stats.py'
+
+concurrency: visitor-stats
+permissions:
+  contents: write
+jobs:
+  update:
+    if: github.repository == 'lmxue/lmxue.github.io' && github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh the separate visitor-stats branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/visitor-stats
+          summary="$RUNNER_TEMP/summary.json"
+          remote=$(git ls-remote --heads origin "$ref")
+          parent=()
+          if [[ -n "$remote" ]]; then
+            git fetch --depth=1 origin "$ref"
+            git show FETCH_HEAD:summary.json > "$summary"
+            parent=(-p FETCH_HEAD)
+          fi
+          python3 .github/scripts/visitor_stats.py "$summary"
+          blob=$(git hash-object -w "$summary")
+          tree=$(printf '100644 blob %s\tsummary.json\n' "$blob" | git mktree)
+          if [[ -n "$remote" && "$tree" == "$(git rev-parse FETCH_HEAD^{tree})" ]]; then
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Refresh visitor totals')
+          git push origin "$commit:$ref"

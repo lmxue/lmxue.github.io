@@ -1,29 +1,32 @@
-<!-- Visitor Map Section -->
-<div id="visitor-map-section" style="margin: 30px 0 10px; padding: 16px 20px; background-color: #f8f9fa; border-radius: 6px;">
-  <div style="font-size: 0.8em; color: #999; margin-bottom: 10px; letter-spacing: 0.03em;">VISITOR LOCATIONS</div>
-
-  {% if site.clustrmaps_id and site.clustrmaps_id != "" %}
-  <div style="display: flex; justify-content: center; max-width: 500px; margin: 0 auto;">
-    <script type="text/javascript" id="clustrmaps"
-      src="//clustrmaps.com/map_v2.js?d={{ site.clustrmaps_id }}&cl=ffffff&w=500&t=0">
-    </script>
+<div id="visitor-map-section" aria-labelledby="visitor-map-heading">
+  <link rel="stylesheet" href="assets/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/visitors/map.css">
+  <div class="vm-heading">
+    <h2 id="visitor-map-heading">Visitor Locations</h2>
+    <span id="vm-period"></span>
   </div>
-
-  {% elsif site.revolvermaps_id and site.revolvermaps_id != "" %}
-  <div style="display: flex; justify-content: center;">
-    <script type="text/javascript"
-      src="//rf.revolvermaps.com/0/0/8.js?i={{ site.revolvermaps_id }}&m=0&c=ff0000&cr1=ffffff&f=arial&l=33"
-      async="async">
-    </script>
+  <div id="vm-sample" hidden></div>
+  <div class="vm-summary" hidden>
+    <div><strong id="vm-total"></strong> Page views</div>
+    <div><strong id="vm-count"></strong> Countries / regions</div>
+    <div id="vm-history" hidden><strong id="vm-all"></strong> <span id="vm-since"></span></div>
   </div>
-
-  {% else %}
-  <div style="text-align:center; padding: 20px; color: #aaa; font-size: 0.85em; border: 1px dashed #ddd; border-radius: 4px;">
-    🗺️ Visitor map will appear here.<br>
-    <span style="font-size:0.9em;">
-      Add <code>clustrmaps_id</code> to <code>_config.yml</code> —
-      get yours free at <a href="https://clustrmaps.com" target="_blank" rel="noopener">clustrmaps.com</a>.
-    </span>
+  <div class="vm-body">
+    <div class="vm-panel">
+      <div id="visitor-map" role="region" aria-label="Interactive visitor map. Drag to pan, scroll or pinch to zoom."></div>
+      <button type="button" id="vm-reset" title="Show the entire world">Reset view</button>
+    </div>
+    <div class="vm-table">
+      <div class="vm-labels"><span>Country / region</span><span>Views</span></div>
+      <div id="vm-places" aria-label="Views by country or region"></div>
+    </div>
   </div>
-  {% endif %}
+  <div class="vm-foot">
+    <span id="visitor-status" role="status">Enable JavaScript to explore the map.</span>
+    <button type="button" id="vm-retry" hidden>Retry</button>
+    <a id="vm-source" href="https://librecounter.org/lmxue.github.io/show" rel="noopener noreferrer">Statistics on LibreCounter ↗</a>
+  </div>
+  <script src="assets/leaflet/leaflet.js" defer></script>
+  <script src="assets/visitors/regions.js" defer></script>
+  <script src="assets/visitors/map.js" defer></script>
 </div>

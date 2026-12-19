@@ -11,7 +11,7 @@ description              : "Assistant Professor at Nanjing University"
 repository               : "lmxue.github.io"
 google_scholar_stats_use_cdn : true
 
-# Visitor map — get your free ID at https://clustrmaps.com (register your site URL)
+# Legacy map IDs kept for historical data recovery. Neither service is loaded.
 clustrmaps_id            : "wTnA9vb_Leyxbs-sCIsMq25Um_RWyguWIseJuDuRKQI"
 revolvermaps_id          :  # fallback: get ID at https://www.revolvermaps.com
 

@@ -1,0 +1,101 @@
+#visitor-map-section {
+  margin: 2.25rem 0 1rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid #e4e9eb;
+  color: #344253;
+  --vm-blue: #175b87;
+  --vm-line: #e0e8ed;
+}
+#visitor-map-section [hidden] { display: none !important; }
+#visitor-map-section button {
+  font: inherit;
+  color: inherit;
+  background: white;
+  cursor: pointer;
+  border: 0;
+}
+#visitor-map-section button:focus-visible { outline: 2px solid #286492; outline-offset: -2px; }
+#visitor-map-section .vm-heading,
+#visitor-map-section .vm-summary,
+#visitor-map-section .vm-foot {
+  display: flex; flex-wrap: wrap; align-items: baseline;
+  justify-content: space-between; gap: .4rem 1rem;
+}
+#visitor-map-section #visitor-map-heading { margin: 0; font-size: 1.35em; }
+#vm-period, .vm-foot { font-size: .86em; color: #526677; }
+#vm-sample {
+  background: #fff6de; color: #805016; padding: .5em .75em;
+  border-left: 3px solid #d09b3e; margin-top: .8em; font-size: .9em;
+}
+#visitor-map-section .vm-summary {
+  justify-content: start; gap: .25rem 1.8rem;
+  font-size: .91em; color: #50606f; margin: .7rem 0;
+}
+.vm-summary strong {
+  color: #1d496a; font-size: 1.5em; font-weight: 600; margin-right: .22rem;
+  font-variant-numeric: tabular-nums;
+}
+.vm-body {
+  display: grid; grid-template-columns: minmax(0,1fr) minmax(220px,27%);
+  border: 1px solid var(--vm-line); border-radius: 8px; overflow: hidden;
+  margin-top: .8rem;
+}
+.vm-panel { position: relative; isolation: isolate; }
+#visitor-map {
+  width: 100%; aspect-ratio: 2.06; min-height: 245px;
+  background-color: #f4f9fc; font-family: inherit;
+}
+#visitor-map .leaflet-image-layer { max-width: none; box-shadow: none; transition: none; }
+#visitor-map .leaflet-control-attribution { font-size: 10px; background: #ffffffd9; }
+#visitor-map .leaflet-control-attribution a { color: #466377; text-decoration: none; }
+#visitor-map .leaflet-bar, #visitor-map-section #vm-reset {
+  box-shadow: 0 1px 3px #233d5320; border: 1px solid #c6d6df; border-radius: 5px;
+}
+#visitor-map .leaflet-bar a {
+  width: 30px; height: 30px; line-height: 30px;
+  color: #21496a; font-size: 19px; text-decoration: none;
+}
+#visitor-map-section #vm-reset {
+  position: absolute; top: 10px; right: 10px; z-index: 450;
+  padding: 5px 10px; font-size: .84em; color: var(--vm-blue);
+}
+#visitor-map .leaflet-tooltip { color: #183f56; font-size: 13px; }
+#visitor-map .vm-caption {
+  background: none; padding: 1px; border: 0; box-shadow: none; color: #1f465c;
+  text-shadow: 0 1px 2px white, 0 -1px 2px white; font-size: 12px; font-weight: 600;
+}
+#visitor-map .vm-caption::before { display: none; }
+#visitor-map .leaflet-popup-content { margin: 12px 24px 12px 15px; font-size: 14px; }
+#visitor-map .leaflet-popup-close-button { text-decoration: none; }
+.vm-table {
+  display: flex; flex-direction: column; min-width: 0;
+  border-left: 1px solid var(--vm-line); font-size: .91em;
+}
+.vm-labels, #vm-places button {
+  display: flex; justify-content: space-between; align-items: center;
+  gap: .65rem; padding: .57em .85em; width: 100%;
+}
+.vm-labels { font-size: .94em; color: #506578; background: #f8fafb; font-weight: 600; }
+#vm-places { flex: 1 0 0; height: 0; overflow-y: auto; overscroll-behavior: contain; }
+#vm-places button {
+  position: relative; text-align: left; line-height: 1.35; font-variant-numeric: tabular-nums;
+  border-top: 1px solid #edf2f4; color: var(--vm-blue);
+}
+#vm-places button::after {
+  content: ''; height: 2px; background: #97bed6;
+  position: absolute; left: .85em; bottom: 0; width: calc((100% - 1.7em) * var(--fraction));
+}
+#vm-places button:hover, #vm-places button[aria-pressed="true"],
+#visitor-map-section #vm-reset:hover { background-color: #e9f3fa; }
+#vm-places button:disabled { cursor: default; color: #64717a; }
+.vm-foot { margin-top: .65rem; }
+#vm-source { white-space: nowrap; }
+#vm-source img { height: 15px; width: auto; max-width: 74px; margin-right: 6px; }
+#visitor-map-section #vm-retry { color: var(--vm-blue); text-decoration: underline; }
+@media (max-width: 760px) {
+  .vm-body { display: block; }
+  .vm-table { border: 0; border-top: 1px solid var(--vm-line); }
+  #vm-places { flex: none; height: auto; max-height: 185px; }
+  #visitor-map { min-height: 215px; aspect-ratio: 1.9; }
+  #visitor-map-section .vm-summary { gap: .2rem 1.1rem; }
+}

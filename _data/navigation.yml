@@ -3,14 +3,11 @@ main:
   - title: "About Me"
     url: "/#about-me"
 
-  - title: "Recent News"
-    url: "/#news"
-
   - title: "Research Experience"
-    url: "/#research_experience"
+    url: "/#research-experience"
 
   - title: "Academic Activities"
-    url: "/#others"
+    url: "/#academic-activities"
 
-  - title: "Selected Publications"
-    url: "/#publication"
+  - title: "News"
+    url: "/#news"
