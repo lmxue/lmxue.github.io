@@ -25,41 +25,6 @@ I committed to building open-source tools and data resources for the research co
 📢 I am actively recruiting self-motivated Ph.D. students, Master’s students, and research interns. If you are interested in my research or would like to explore related topics together, please feel free to contact me at lmxue@nju.edu.cn.
 </strong>
 
-# Research Experience
-<span class='anchor' id='research_experience'></span>
-- *2021.11 - 2022.10*, Researcher, Microsoft.
-- *2021.06 - 2021.11*, Researcher, Tencent AI Lab.
-- *2019.04 - 2020.06*, Researcher, Microsoft.
-- *2018.10 - 2019.04*, Researcher, JD.COM AI Lab.
-
-# Academic Activities
-<span class='anchor' id='others'></span>
-
-## Conference & Event Organization
-
-- **Publicity Chair**, [ISCSLP 2026](https://iscslp.org/2026/committees).
-- **Finance Co-Chair**, [IEEE SLT 2024](https://2024.ieeeslt.org/committee/).
-- **Challenge Co-organizer**, [SmartGlasses](https://aslp-lab.github.io/SmartGlasses/) @ IEEE SLT 2026.
-- **Challenge Co-organizer**, [NVVSpeech](https://nvvspeech-challenge.github.io/) and [CoT-TTS](https://iscslp2026-cot-tts.github.io/challenge-website/) @ ISCSLP 2026.
-- **Challenge Co-organizer**, [ChinaVoices](https://aslp-lab.github.io/ChinaVoices-Challenge/) @ NCMMSC 2026.
-- **Challenge & Workshop Co-organizer**, [MLC-SLM](https://www.nexdata.ai/competition/mlc-slm) @ INTERSPEECH 2026.
-- **Special Session Co-organizer**, [Spatial Hearing and Human-Robot Interaction for Embodied Intelligence](https://www.ncmmsc.org.cn/en/news/show.asp?id=43) @ NCMMSC 2026.
-- **Workshop Co-organizer**, [Large Language Models for Music & Audio (LLM4MA)](https://m-a-p.ai/LLM4Music/) @ ISMIR 2025.
-- **Challenge Co-organizer**, [CoVoC](https://arxiv.org/abs/2411.00064) @ ISCSLP 2024.
-
-## Invited Talks
-
-- **Nov 2026** — [Evaluating Paralinguistic Capabilities of Speech for Natural Human-Computer Interaction: From Instruction Following to Non-verbal Vocalization](https://www.ncmmsc.org.cn/en/news/show.asp?id=62), Young Researchers Forum, NCMMSC 2026.
-- **Mar 2025** — [Audio-FLAN: An Instruction-Following Dataset for Unified Understanding and Generation of Speech, Music, and Sound](https://arxiv.org/abs/2502.16584), invited by Josh Gardner, Apple.
-
-## Academic Service
-
-- **Session Chair** — [ISCSLP 2026](https://iscslp.org/2026/program) (Speech Synthesis and Alternative Speech Interfaces, NVVSpeech), [NCMMSC 2026](https://www.ncmmsc.org.cn/en/tsyt/) (ChinaVoices).
-- **Scientific Committee Member** — [SSW 2025](https://blogs.helsinki.fi/ssw13-2025/commitees/).
-- **Program Committee Member** — [IALP 2023](https://www.colips.org/conferences/ialp2023/web/committee/), [ISCSLP 2022](https://www.colips.org/conferences/iscslp2022/web/committees/).
-- **Conference Reviewer** — ACL, ACM MM, ICASSP, INTERSPEECH, ASRU, SLT, ISCSLP.
-- **Journal Reviewer** — IEEE/ACM TASLP, IEEE Signal Processing Letters, Speech Communication.
-
 # News
 
 - 🎉 Dec 2026: Our team (ASLP@NJU and ASLP@NPU) won **second place** with [Muguet](https://arxiv.org/abs/2612.29252) in the single-model track of the [ICASSP 2027 Audio Editing Challenge](https://audio-editing-challenge.github.io/).
@@ -111,5 +76,40 @@ I committed to building open-source tools and data resources for the research co
 - [Leveraging Content-based Features from Multiple Acoustic Models for Singing Voice Conversion](https://arxiv.org/pdf/2310.11160.pdf) accepted by ML4Audio @ NeurIPS 2023.
 - [HiGNN-TTS: Hierarchical Prosody Modeling with Graph Neural Networks for Expressive Long-form TTS](https://arxiv.org/pdf/2309.13907.pdf)  accepted by ASRU2023.
  -->
+
+# Academic Activities
+<span class='anchor' id='others'></span>
+
+## Conference & Event Organization
+
+- **Publicity Chair**, [ISCSLP 2026](https://iscslp.org/2026/committees).
+- **Finance Co-Chair**, [IEEE SLT 2024](https://2024.ieeeslt.org/committee/).
+- **Challenge Co-organizer**, [SmartGlasses](https://aslp-lab.github.io/SmartGlasses/) @ IEEE SLT 2026.
+- **Challenge Co-organizer**, [NVVSpeech](https://nvvspeech-challenge.github.io/) and [CoT-TTS](https://iscslp2026-cot-tts.github.io/challenge-website/) @ ISCSLP 2026.
+- **Challenge Co-organizer**, [ChinaVoices](https://aslp-lab.github.io/ChinaVoices-Challenge/) @ NCMMSC 2026.
+- **Challenge & Workshop Co-organizer**, [MLC-SLM](https://www.nexdata.ai/competition/mlc-slm) @ INTERSPEECH 2026.
+- **Special Session Co-organizer**, [Spatial Hearing and Human-Robot Interaction for Embodied Intelligence](https://www.ncmmsc.org.cn/en/news/show.asp?id=43) @ NCMMSC 2026.
+- **Workshop Co-organizer**, [Large Language Models for Music & Audio (LLM4MA)](https://m-a-p.ai/LLM4Music/) @ ISMIR 2025.
+- **Challenge Co-organizer**, [CoVoC](https://arxiv.org/abs/2411.00064) @ ISCSLP 2024.
+
+## Invited Talks
+
+- **Nov 2026** — [Evaluating Paralinguistic Capabilities of Speech for Natural Human-Computer Interaction: From Instruction Following to Non-verbal Vocalization](https://www.ncmmsc.org.cn/en/news/show.asp?id=62), Young Researchers Forum, NCMMSC 2026.
+- **Mar 2025** — [Audio-FLAN: An Instruction-Following Dataset for Unified Understanding and Generation of Speech, Music, and Sound](https://arxiv.org/abs/2502.16584), invited by Josh Gardner, Apple.
+
+## Academic Service
+
+- **Session Chair** — [ISCSLP 2026](https://iscslp.org/2026/program) (Speech Synthesis and Alternative Speech Interfaces, NVVSpeech), [NCMMSC 2026](https://www.ncmmsc.org.cn/en/tsyt/) (ChinaVoices).
+- **Scientific Committee Member** — [SSW 2025](https://blogs.helsinki.fi/ssw13-2025/commitees/).
+- **Program Committee Member** — [IALP 2023](https://www.colips.org/conferences/ialp2023/web/committee/), [ISCSLP 2022](https://www.colips.org/conferences/iscslp2022/web/committees/).
+- **Conference Reviewer** — ACL, ACM MM, ICASSP, INTERSPEECH, ASRU, SLT, ISCSLP.
+- **Journal Reviewer** — IEEE/ACM TASLP, IEEE Signal Processing Letters, Speech Communication.
+
+# Research Experience
+<span class='anchor' id='research_experience'></span>
+- *2021.11 - 2022.10*, Researcher, Microsoft.
+- *2021.06 - 2021.11*, Researcher, Tencent AI Lab.
+- *2019.04 - 2020.06*, Researcher, Microsoft.
+- *2018.10 - 2019.04*, Researcher, JD.COM AI Lab.
 
 {% include visitor-map.html %}
