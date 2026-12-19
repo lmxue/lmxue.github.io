@@ -65,27 +65,32 @@
     popup.openOn(map);
   }
 
+  let drawn;
+  let instructions;
   function show(data) {
     const regions = Object.entries(data.byCountry).sort((a,b) => b[1] - a[1]);
-    const days = Object.keys(data.byDay).sort();
     const valid = n => Number.isSafeInteger(n) && n >= 0;
     if (!valid(data.total) || !/^\d{4}-\d{2}-\d{2}$/.test(data.asOf) ||
         !regions.every(([code,n]) => /^([A-Z]{2}|-)$/.test(code) && valid(n)) ||
-        !Object.values(data.byDay).every(valid) ||
+        !Object.entries(data.byDay).every(([day,n]) => /^\d{4}-\d{2}-\d{2}$/.test(day) && valid(n)) ||
         regions.reduce((sum,[,n]) => sum + n, 0) !== data.total) {
       throw new Error('Incomplete visitor statistics');
     }
+    // Reuse the current markers, focus and popups if only the timestamp changed.
+    const key = JSON.stringify(regions);
+    if (key === drawn) {
+      status.textContent = instructions;
+      return;
+    }
+    const scroll = list.scrollTop;
+    const focus = list.contains(document.activeElement) ? document.activeElement.dataset.code : null;
+    map.closePopup();
     markers.clearLayers();
     list.replaceChildren();
     get('vm-period').textContent = '30 days through ' + dateText(data.asOf);
     root.querySelector('.vm-summary').hidden = false;
     get('vm-total').textContent = number(data.total);
     get('vm-count').textContent = number(regions.filter(([code,n]) => code !== '-' && n > 0).length);
-    if (days.length && published) {
-      get('vm-history').hidden = false;
-      get('vm-all').textContent = number(days.reduce((sum,day) => sum + data.byDay[day], 0));
-      get('vm-since').textContent = 'Views since ' + dateText(days[0]);
-    }
     let missing = 0;
     for (const [code, count] of regions) {
       if (!count) continue;
@@ -94,6 +99,7 @@
       const text = name + ' · ' + number(count) + (count === 1 ? ' view' : ' views');
       const row = document.createElement('button');
       row.type = 'button';
+      row.dataset.code = code;
       row.setAttribute('aria-label', text);
       row.style.setProperty('--fraction', count / regions[0][1]);
       for (const word of [name, number(count)]) {
@@ -121,63 +127,179 @@
           - (list.clientHeight - row.offsetHeight) / 2;
       });
     }
+    if (focus) list.querySelector('[data-code="' + focus + '"]')?.focus({preventScroll:true});
+    list.scrollTop = scroll;
     labelRegions();
     status.textContent = data.total ?
       'Drag to pan · Scroll or pinch to zoom · Select a dot or region for views.' :
       'Waiting for the first recorded page views.';
     if (missing) status.textContent += ' Unmapped views: ' + number(missing) + '.';
+    instructions = status.textContent;
+    drawn = key;
+  }
+
+  const liveUrl = root.dataset.summaryUrl;
+  const period = get('vm-period');
+  const tick = 10000;
+  let active = false;
+  let busy = false;
+  let started = false;
+  let lastSuccess = 0;
+  let timer;
+
+  async function readReport(url) {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 6500);
+    try {
+      const response = await fetch(url, {
+        signal: controller.signal, cache:'no-store', credentials:'omit', referrerPolicy:'no-referrer'
+      });
+      if (!response.ok) throw new Error('Unable to read the report');
+      const data = await response.json();
+      if (data.site !== domain) throw new Error('Unexpected site');
+      return data;
+    } finally {
+      clearTimeout(timeout);
+    }
+  }
+
+  function showHistory(data) {
+    const days = Object.keys(data.byDay).sort();
+    const history = get('vm-history');
+    history.hidden = !days.length;
+    if (!days.length) return;
+    get('vm-all').textContent = number(days.reduce((sum,day) => sum + data.byDay[day], 0));
+    get('vm-since').textContent = 'Views since ' + dateText(days[0]);
+  }
+
+  let archive;
+  let current;
+  let liveFailed = false;
+  function showArchive() {
+    if (!archive || !archive.total || current) return;
+    show(archive);
+    showHistory(archive);
+    period.textContent = 'Saved report · ' + dateText(archive.asOf);
+    status.textContent = 'Live report unavailable. Showing a saved snapshot.';
+  }
+
+  async function loadArchive() {
+    // The older GitHub snapshot may supply history, but never override the live window.
+    try {
+      const data = await readReport('https://raw.githubusercontent.com/lmxue/lmxue.github.io/visitor-stats/summary.json');
+      if (!data.byDay || !Object.entries(data.byDay).every(([day, n]) =>
+        /^\d{4}-\d{2}-\d{2}$/.test(day) && Number.isSafeInteger(n) && n >= 0)) return;
+      archive = data;
+      if (current) combineHistory(current);
+      else if (liveFailed) showArchive();
+    } catch { /* History is optional. */ }
+  }
+
+  function combineHistory(data) {
+    if (!archive) return;
+    const cutoff = new Date(Date.parse(data.asOf) - 29 * 86400000).toISOString().slice(0,10);
+    const earlier = Object.entries(archive.byDay).filter(([day]) => day < cutoff && !(day in data.byDay));
+    if (earlier.length) showHistory({byDay: {...Object.fromEntries(earlier), ...data.byDay}});
+    else get('vm-history').hidden = true;
   }
 
   async function refresh() {
-    retry.hidden = true;
-    status.textContent = 'Loading visitor statistics…';
-    const urls = [
-      'https://raw.githubusercontent.com/lmxue/lmxue.github.io/visitor-stats/summary.json',
-      'https://cdn.jsdelivr.net/gh/lmxue/lmxue.github.io@visitor-stats/summary.json'
-    ];
-    for (const url of urls) {
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 5500);
-      try {
-        const response = await fetch(url, {signal: controller.signal, credentials: 'omit', referrerPolicy: 'no-referrer'});
-        if (!response.ok) continue;
-        const data = await response.json();
-        if (data.site !== domain) continue;
-        show(data);
-        return;
-      } catch {
-        // Try the other host before falling back to the public report.
-      } finally {
-        clearTimeout(timer);
+    if (busy || !started || document.hidden) return;
+    busy = true;
+    retry.disabled = true;
+    clearTimeout(timer);
+    const begin = Date.now();
+    try {
+      const data = await readReport(liveUrl);
+      const stamp = Date.parse(data.updatedAt);
+      if (!Number.isFinite(stamp) || stamp < lastSuccess) throw new Error('Stale report');
+      if (!data.total) {
+        const cutoff = new Date(Date.parse(data.asOf) - 29 * 86400000).toISOString().slice(0,10);
+        const hasViews = report => report && Object.entries(report.byDay).some(([day, n]) =>
+          day >= cutoff && day <= data.asOf && n > 0);
+        if (hasViews(current) || hasViews(archive)) throw new Error('Missing recent views');
+      }
+      show(data);
+      liveFailed = false;
+      current = data;
+      lastSuccess = stamp;
+      combineHistory(data);
+      const time = new Date(stamp).toLocaleTimeString('en-GB', {hour12:false});
+      period.textContent = 'Last 30 days · Updated ' + time + ' · Every 10s';
+      retry.textContent = 'Refresh';
+    } catch {
+      liveFailed = true;
+      if (current) {
+        status.textContent = 'Update unavailable. Showing the last successful report.';
+        period.textContent = 'Last 30 days · Last updated ' + new Date(lastSuccess).toLocaleTimeString('en-GB');
+      } else if (archive && archive.total > 0) {
+        showArchive();
+      } else {
+        status.textContent = 'Live report temporarily unavailable. Retrying in 10 seconds.';
+      }
+      retry.textContent = 'Retry';
+    } finally {
+      busy = false;
+      retry.disabled = false;
+      retry.hidden = false;
+      if (active && !document.hidden) {
+        timer = setTimeout(refresh, Math.max(1000, tick - (Date.now() - begin)));
       }
     }
-    status.textContent = 'Map totals are unavailable. Open the statistics report for the latest data.';
-    retry.hidden = false;
   }
 
   if (!published) {
-    // Only the standalone review file includes a labeled example. Never log a preview.
     const sample = get('visitor-sample-data');
     if (sample) {
       get('vm-sample').hidden = false;
-      get('vm-sample').textContent = '交互预览 · 以下是 LibreCounter 官网的公开示例数据，不代表本主页的访问量。';
+      get('vm-sample').textContent = 'Preview data only. Visitor tracking is off.';
       source.href = 'https://librecounter.org/librecounter.org/show';
-      source.textContent = 'Sample source ↗';
+      source.textContent = 'Sample source';
       show(JSON.parse(sample.textContent));
     } else {
       source.hidden = true;
-      status.textContent = 'Local preview · Visitor tracking is off.';
+      status.textContent = 'Visitor tracking is off during local previews.';
     }
     return;
   }
 
-  // Only the homepage origin is sent as referrer. No paths, query strings or tracking scripts.
+  function watch() {
+    clearTimeout(timer);
+    if (active && !document.hidden && started && !busy) refresh();
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      active = entry.isIntersecting;
+      watch();
+    }).observe(root);
+  } else {
+    active = true;
+  }
+  document.addEventListener('visibilitychange', watch);
+  window.addEventListener('pageshow', e => { if (e.persisted) watch(); });
+  window.addEventListener('pagehide', () => clearTimeout(timer));
+  retry.addEventListener('click', refresh);
+  status.textContent = 'Loading visitor statistics…';
+
+  function start() {
+    if (started) return;
+    started = true;
+    watch();
+  }
+
+  // Only a production page load records a visit. Updates never request this image again.
+  loadArchive();
   const counter = new Image();
   counter.alt = '';
   counter.referrerPolicy = 'origin';
-  counter.addEventListener('error', () => counter.remove());
+  counter.addEventListener('load', start, {once:true});
+  counter.addEventListener('error', () => {
+    counter.remove();
+    get('vm-sample').textContent = 'The counter could not load. This visit may not be recorded.';
+    get('vm-sample').hidden = false;
+    start();
+  }, {once:true});
   counter.src = 'https://librecounter.org/counter.svg';
   source.prepend(counter);
-  retry.addEventListener('click', refresh);
-  refresh();
+  setTimeout(start, 1600);
 })();

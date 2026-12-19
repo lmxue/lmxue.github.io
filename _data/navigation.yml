@@ -1,13 +1,13 @@
-# main links links
+# Main navigation
 main:
-  - title: "About Me"
+  - title: "Home"
     url: "/#about-me"
 
-  - title: "Research Experience"
-    url: "/#research-experience"
+  - title: "News"
+    url: "/#news"
 
   - title: "Academic Activities"
     url: "/#academic-activities"
 
-  - title: "News"
-    url: "/#news"
+  - title: "Research Experience"
+    url: "/#research-experience"

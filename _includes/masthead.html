@@ -4,12 +4,11 @@
       <nav id="site-nav" class="greedy-nav">
         <button type="button" aria-label="Toggle navigation" aria-controls="more-links"><div class="navicon"></div></button>
         <ul class="visible-links">
-          <li class="masthead__menu-item masthead__menu-item--lg masthead__menu-home-item"><a href="#about-me" target="_self">Homepage</a></li>
           {% for link in site.data.navigation.main %}
             <li class="masthead__menu-item"><a href="{{ link.url }}" target="_self">{{ link.title }}</a></li>
           {% endfor %}
           {% if site.author.googlescholar %}
-            <li class="masthead__menu-item"><a href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener">Google Scholar</a></li>
+            <li class="masthead__menu-item"><a href="{{ site.author.googlescholar | escape }}" target="_blank" rel="noopener">Google Scholar <span aria-hidden="true">↗</span></a></li>
           {% endif %}
         </ul>
         <ul class="hidden-links hidden" id="more-links"></ul>

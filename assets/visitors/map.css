@@ -1,4 +1,5 @@
 #visitor-map-section {
+  scroll-margin-top: 4rem;
   margin: 2.25rem 0 1rem;
   padding: 1.1rem 0;
   border-top: 1px solid #e4e9eb;
@@ -23,6 +24,7 @@
 }
 #visitor-map-section #visitor-map-heading { margin: 0; font-size: 1.35em; }
 #vm-period, .vm-foot { font-size: .86em; color: #526677; }
+#vm-period { font-variant-numeric: tabular-nums; }
 #vm-sample {
   background: #fff6de; color: #805016; padding: .5em .75em;
   border-left: 3px solid #d09b3e; margin-top: .8em; font-size: .9em;
@@ -91,7 +93,11 @@
 .vm-foot { margin-top: .65rem; }
 #vm-source { white-space: nowrap; }
 #vm-source img { height: 15px; width: auto; max-width: 74px; margin-right: 6px; }
-#visitor-map-section #vm-retry { color: var(--vm-blue); text-decoration: underline; }
+#visitor-map-section #vm-retry {
+  color: var(--vm-blue); border: 1px solid #b5c8da; padding: 4px 10px; border-radius: 5px;
+}
+#visitor-map-section #vm-retry:disabled { opacity: .55; cursor: wait; }
+#visitor-map-section #vm-retry:hover { background: #edf5fa; }
 @media (max-width: 760px) {
   .vm-body { display: block; }
   .vm-table { border: 0; border-top: 1px solid var(--vm-line); }
