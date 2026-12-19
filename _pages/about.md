@@ -62,7 +62,7 @@ I committed to building open-source tools and data resources for the research co
 
 # News
 
-- 🎉 Dec 2026: Our team (ASLP@NJU) won **second place** with [Muguet](https://arxiv.org/abs/2612.29252) in the single-model track of the [ICASSP 2027 Audio Editing Challenge](https://audio-editing-challenge.github.io/).
+- 🎉 Dec 2026: Our team (ASLP@NJU and ASLP@NPU) won **second place** with [Muguet](https://arxiv.org/abs/2612.29252) in the single-model track of the [ICASSP 2027 Audio Editing Challenge](https://audio-editing-challenge.github.io/).
 - 🎉 Dec 14, 2026: We co-organized the [SmartGlasses Challenge](https://aslp-lab.github.io/SmartGlasses/) at IEEE SLT 2026 in Palermo, Italy.
 - 🎉 Dec 11, 2026: We released [VoiceJudge](https://arxiv.org/abs/2612.18832), a family of human-aligned reward models for multidimensional speech evaluation and post-training. [GitHub](https://github.com/ASLP-lab/VoiceJudge) · [Hugging Face](https://huggingface.co/collections/ASLP-lab/voicejudge)
 - 🎉 Dec 2026: Our paper [Preference Optimization for Non-Verbal Vocalization Synthesis](https://doi.org/10.1109/LSP.2026.3762497) is now available in IEEE Signal Processing Letters.
