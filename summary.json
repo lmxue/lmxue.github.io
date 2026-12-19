@@ -1,7 +1,14 @@
 {
   "asOf": "2026-12-19",
-  "byCountry": {},
-  "byDay": {},
+  "byCountry": {
+    "CN": 2,
+    "PL": 11,
+    "TW": 3,
+    "US": 1
+  },
+  "byDay": {
+    "2026-12-19": 17
+  },
   "site": "lmxue.github.io",
-  "total": 0
+  "total": 17
 }
