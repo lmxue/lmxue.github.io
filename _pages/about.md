@@ -34,10 +34,31 @@ I committed to building open-source tools and data resources for the research co
 
 # Academic Activities
 <span class='anchor' id='others'></span>
-- Conference Co-organizer: [International Symposium on Chinese Spoken Language Processing 2026 (ISCSLP 2026)](https://speech.ee.ntu.edu.tw/ISCSLP2026/), [IEEE Spoken Language Technology Workshop 2024 (IEEE SLT workshop 2024)](https://2024.ieeeslt.org/).
-- Challenge Co-organizer: [Multilingual Conversational Speech Language Model (MLC-SLM)@INTERSPEECH2026](https://www.nexdata.ai/competition/mlc-slm), [Conversational Voice Clone Challenge (CoVoC)@ISCSLP2024](https://www.magicdatatech.com/iscslp-2024).
-- Workshop Co-organizer: [Large Language Models for Music & Audio (LLM4MA) Workshop@ISMIR 2025](https://m-a-p.ai/LLM4Music/).
-- Invited Reviewer: ACL, ACM MM, ICASSP, INTERSPEECH, IEEE/ACM Transactions on Audio, Speech, and Language Processing (TASLP), Speech Processing Letters, Speech Communication, ASRU, SLT, ISCSLP, etc.
+
+## Conference & Event Organization
+
+- **Publicity Chair**, [ISCSLP 2026](https://iscslp.org/2026/committees).
+- **Finance Co-Chair**, [IEEE SLT 2024](https://2024.ieeeslt.org/committee/).
+- **Challenge Co-organizer**, [SmartGlasses](https://aslp-lab.github.io/SmartGlasses/) @ IEEE SLT 2026.
+- **Challenge Co-organizer**, [NVVSpeech](https://nvvspeech-challenge.github.io/) and [CoT-TTS](https://iscslp2026-cot-tts.github.io/challenge-website/) @ ISCSLP 2026.
+- **Challenge Co-organizer**, [ChinaVoices](https://aslp-lab.github.io/ChinaVoices-Challenge/) @ NCMMSC 2026.
+- **Challenge & Workshop Co-organizer**, [MLC-SLM](https://www.nexdata.ai/competition/mlc-slm) @ INTERSPEECH 2026.
+- **Special Session Co-organizer**, [Spatial Hearing and Human-Robot Interaction for Embodied Intelligence](https://www.ncmmsc.org.cn/en/news/show.asp?id=43) @ NCMMSC 2026.
+- **Workshop Co-organizer**, [Large Language Models for Music & Audio (LLM4MA)](https://m-a-p.ai/LLM4Music/) @ ISMIR 2025.
+- **Challenge Co-organizer**, [CoVoC](https://arxiv.org/abs/2411.00064) @ ISCSLP 2024.
+
+## Invited Talks
+
+- **Nov 2026** — [Evaluating Paralinguistic Capabilities of Speech for Natural Human-Computer Interaction: From Instruction Following to Non-verbal Vocalization](https://www.ncmmsc.org.cn/en/news/show.asp?id=62), Young Researchers Forum, NCMMSC 2026.
+- **Mar 2025** — [Audio-FLAN: An Instruction-Following Dataset for Unified Understanding and Generation of Speech, Music, and Sound](https://arxiv.org/abs/2502.16584), invited by Josh Gardner, Apple.
+
+## Academic Service
+
+- **Session Chair** — [ISCSLP 2026](https://iscslp.org/2026/program) (Speech Synthesis and Alternative Speech Interfaces, NVVSpeech), [NCMMSC 2026](https://www.ncmmsc.org.cn/en/tsyt/) (ChinaVoices).
+- **Scientific Committee Member** — [SSW 2025](https://blogs.helsinki.fi/ssw13-2025/commitees/).
+- **Program Committee Member** — [IALP 2023](https://www.colips.org/conferences/ialp2023/web/committee/), [ISCSLP 2022](https://www.colips.org/conferences/iscslp2022/web/committees/).
+- **Conference Reviewer** — ACL, ACM MM, ICASSP, INTERSPEECH, ASRU, SLT, ISCSLP.
+- **Journal Reviewer** — IEEE/ACM TASLP, IEEE Signal Processing Letters, Speech Communication.
 
 # News
 
